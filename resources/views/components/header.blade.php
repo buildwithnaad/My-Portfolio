@@ -1,154 +1,84 @@
-<header>
-    <navbar class="header-items-desktop container px-3 mx-auto flex flex-row justify-between items-center">
-        <a href="" class="header-logo m-0 p-0"><img class="w-[100px]" src="{{ asset('assets/images/logo.png') }}"
-                alt="Logo"></a>
-
-
-        <ul class="nav-items mx-auto flex flex-row justify-between items-center gap-5 ">
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                            after:content-[''] after:absolute after:bottom-0 after:left-0 
-                            after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                            after:origin-left after:transition-transform after:duration-300 
-                            hover:after:scale-x-100">
-                    Home
-                </a>
-            </li>
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                        after:content-[''] after:absolute after:bottom-0 after:left-0 
-                        after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                        after:origin-left after:transition-transform after:duration-300 
-                        hover:after:scale-x-100">
-                    About
-                </a>
-            </li>
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                        after:content-[''] after:absolute after:bottom-0 after:left-0 
-                        after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                        after:origin-left after:transition-transform after:duration-300 
-                        hover:after:scale-x-100">
-                    Services
-                </a>
-            </li>
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                        after:content-[''] after:absolute after:bottom-0 after:left-0 
-                        after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                        after:origin-left after:transition-transform after:duration-300 
-                        hover:after:scale-x-100">
-                    Experties
-                </a>
-            </li>
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                        after:content-[''] after:absolute after:bottom-0 after:left-0 
-                        after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                        after:origin-left after:transition-transform after:duration-300 
-                        hover:after:scale-x-100">
-                    Mission
-                </a>
-            </li>
-            <li>
-                <a href="#"
-                    class="nav-link relative inline-block font-medium py-2 px-2 text-black 
-                        after:content-[''] after:absolute after:bottom-0 after:left-0 
-                        after:w-full after:h-[2px] after:bg-[#FF4141] after:scale-x-0 
-                        after:origin-left after:transition-transform after:duration-300 
-                        hover:after:scale-x-100">
-                    Contact
-                </a>
-            </li>
-        </ul>
-
-        <!-- Theme Switch -->
-        <div class="flex items-center gap-3 mx-3">
-            <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="themeToggle" class="sr-only peer">
-
-                <!-- Background track -->
-                <div
-                    class="w-14 h-8 bg-gray-300 dark:bg-gray-700 rounded-full peer-checked:bg-gray-800 transition-all duration-300">
-                </div>
-
-                <!-- Icon knob -->
-                <div id="toggleKnob"
-                    class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md flex items-center justify-center text-yellow-400 transition-all duration-300 peer-checked:translate-x-6 er-checked:text-blue-400">
-                    <i class="fa-solid fa-moon  transition-all duration-300" id="themeIcon"></i>
-                </div>
-            </label>
-        </div>
-        <button
-            class="hire-btn text-white bg-[#FF4141] hover:bg-[#FF4141] font-semibold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all  duration-300 ease-in-out ">
-            Appointment
-        </button>
-
-    </navbar>
-
-    <!-- Mobile View Menu Button + Menu -->
-    <navbar class="mobile-view-header px-3 mx-auto flex justify-between items-center md:hidden relative z-50">
-        <a href="" class="header-logo m-0 p-0">
-            <img class="w-[100px]" src="{{ asset('assets/images/logo.png') }}" alt="Logo">
+<header class="fixed w-full top-0 z-50 transition-all duration-300" id="main-header">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center bg-glass backdrop-blur-md rounded-b-2xl border-b border-white/10">
+        <!-- Logo -->
+        <a href="/" class="text-2xl font-heading font-bold text-white tracking-widest hover:text-neon-cyan transition-colors">
+            NAAD<span class="text-neon-cyan">ALI</span>
         </a>
 
-        <!-- Toggle Button -->
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex gap-8 items-center">
+            @foreach(['Home', 'About', 'Services', 'Expertise', 'Mission', 'Contact'] as $item)
+            <li>
+                <a href="#{{ strtolower($item) }}" 
+                   class="relative text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-neon-cyan transition-colors group">
+                    {{ $item }}
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </li>
+            @endforeach
+        </ul>
 
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-4">
+            <a href="#contact" 
+               class="hidden md:inline-block px-6 py-2 border border-neon-cyan text-neon-cyan font-bold uppercase text-xs tracking-widest hover:bg-neon-cyan hover:text-black transition-all shadow-[0_0_10px_rgba(0,255,255,0.2)] hover:shadow-[0_0_20px_rgba(0,255,255,0.6)]">
+                Hire Me
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button id="menuToggle" class="md:hidden text-2xl text-white hover:text-neon-cyan transition-colors">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
 
-        <div class="flex justify-center items-center">
-      <!-- Theme Switch -->
-<div class="flex items-center gap-3 mx-3">
-    <label class="relative inline-flex items-center cursor-pointer" id="themeLabel">
-        <input type="checkbox" id="themeToggle" class="sr-only peer">
-
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/95 z-40 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-300">
+        <button id="closeMenu" class="absolute top-6 right-6 text-3xl text-white hover:text-neon-cyan">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
         
-        <!-- Background track -->
-        <div class="w-14 h-8 bg-gray-300 dark:bg-gray-700 rounded-full peer-checked:bg-gray-800 transition-all duration-300"></div>
-
-        <!-- Icon knob -->
-        <div id="toggleKnob"
-            class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md flex items-center justify-center text-yellow-400 transition-all duration-300 peer-checked:translate-x-6 peer-checked:text-blue-400">
-            <i class="fa-solid fa-moon transition-all duration-300" id="themeIcon"></i>
-        </div>
-    </label>
-</div>
-
-            <div
-                class="header-nav-button flex justify-center items-center rounded-xl border border-slate-500 shadow-md w-12 h-12 transition duration-300">
-                <button id="menuToggle" class="text-white text-2xl focus:outline-none">
-                    <i id="menuIcon" class="fa-solid fa-bars transition-all duration-300"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobileMenu"
-            class="absolute  top-0 left-0 w-full  p-6 rounded-b-xl shadow-xl transform scale-y-0 opacity-0 origin-top transition-all duration-300 ease-in-out z-1">
-            <ul class="flex flex-col justify-center items-center gap-5">
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">Home</a></li>
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">About</a></li>
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">Services</a></li>
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">Experties</a></li>
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">Mission</a></li>
-                <li><a href="#" class="nav-link text-black hover:text-[#FF4141] transition">Contact</a></li>
-            </ul>
-            <div class="mt-6 flex justify-center">
-                \
-                <button
-                    class="text-white bg-[#FF4141] hover:bg-[#FF4141] font-semibold px-5 py-3 rounded-xl shadow-md transition-all duration-300 ease-in-out">
-                    Appointment
-                </button>
-            </div>
-        </div>
-    </navbar>
-
-
+        @foreach(['Home', 'About', 'Services', 'Expertise', 'Mission', 'Contact'] as $item)
+        <a href="#{{ strtolower($item) }}" class="text-2xl font-heading font-bold text-white hover:text-neon-cyan tracking-widest mobile-link">
+            {{ $item }}
+        </a>
+        @endforeach
+    </div>
 </header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('menuToggle');
+        const close = document.getElementById('closeMenu');
+        const menu = document.getElementById('mobileMenu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = menu.classList.contains('opacity-0');
+            if (isOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        toggle.addEventListener('click', toggleMenu);
+        close.addEventListener('click', toggleMenu);
+        links.forEach(link => link.addEventListener('click', toggleMenu));
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('nav');
+            if(window.scrollY > 50) {
+                header.classList.add('bg-black/80', 'py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('bg-black/80', 'py-2');
+                header.classList.add('py-4');
+            }
+        });
+    });
+</script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script>
     $(document).ready(function() {

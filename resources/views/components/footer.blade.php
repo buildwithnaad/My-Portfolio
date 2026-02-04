@@ -1,18 +1,35 @@
-<footer class="p-5 my-10 bg-[#0D0D0D] rounded-[27px]">
-    <div class="flex flex-col justify-center items-center gap[30px]">
-        <h3 class="sub-heading font-semibold text-center text-white">Naad Ali</h3>
-        <p class="footer-sub-heading font-bold text-[#FF4141] text-center">
-            Full Stack Web Developer
-        </p>
-        <div class="flex justify-center gap-[20px] items-center mt-4">
-            <a href=""><i class="fab fa-whatsapp  text-white hover:text-green-500 transition-all duration-300 hover:-translate-y-1"></i></a>
-            <a href=""><i class="fab fa-square-facebook  text-white hover:text-blue-700 transition-all duration-300 hover:-translate-y-1"></i></a>
-            <a href=""><i class="fab fa-instagram  text-white hover:text-[#ff52a3] transition-all duration-300 hover:-translate-y-1"></i></a>
-            <a href=""><i class="fa-brands fa-linkedin text-white hover:text-blue-500 transition-all duration-300 hover:-translate-y-1"></i></a>
+<footer class="py-10 relative z-10">
+    <div class="container mx-auto px-4">
+        <div class="glass-card p-10 flex flex-col items-center">
+            
+            <a href="/" class="text-3xl font-heading font-bold text-white tracking-widest hover:text-neon-cyan transition-colors mb-2">
+                NAAD<span class="text-neon-cyan">ALI</span>
+            </a>
+            
+            <p class="text-neon-cyan font-mono text-sm tracking-widest mb-8 uppercase">
+                Full Stack Web Developer
+            </p>
+
+            <div class="flex gap-6 mb-12">
+                <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-neon-cyan hover:border-neon-cyan hover:text-black transition-all duration-300 hover:-translate-y-1">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-neon-purple hover:border-neon-purple hover:text-white transition-all duration-300 hover:-translate-y-1">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 hover:-translate-y-1">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-gray-800 hover:border-gray-800 hover:text-white transition-all duration-300 hover:-translate-y-1">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+            </div>
+
+            <div class="w-full border-t border-white/10 pt-8 text-center">
+                <p class="text-gray-500 font-light text-sm">
+                    &copy; 2025 Proudly Developed by <span class="text-white font-bold">Naad Ali</span> ❤️
+                </p>
+            </div>
         </div>
-
-
-        <p class="footer-sub-heading font-bold text-white text-center mt-[120px]">
-            &copy;  2025 Proudly Develop by Naad Ali❤️</p>
     </div>
 </footer>

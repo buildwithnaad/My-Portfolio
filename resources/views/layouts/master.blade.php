@@ -11,28 +11,27 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Caveat:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Monoton&family=Noto+Sans:ital,wdth,wght@0,62.5,100..900;1,62.5,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Onest:wght@100..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="antialiased">
+    <div id="canvas-container"></div>
 
-    <main class="container mx-auto main-section">
-        <img style="z-index: -1" class="absolute top-[-120px] left-[-120px]"
-            src="{{ asset('assets/images/Ellipse 1.png') }}" alt="" id="bg-image">
+    <main class="relative z-10 container mx-auto px-4">
         @yield('content')
-
     </main>
 
-    <div class="zxy__UptBtn_wrpr d-flex justify-content-center align-items-center p-2" id="zxy__ScrollTopBtn">
-        <div class="zxy__UptBtn_bg"></div>
-        <div class="zxy__UptBtn_fill" id="zxy__FillBar"></div>
-        <div class="zxy__UptBtn_inner d-flex gap-2 align-items-center justify-content-center nunito-700 f-25"><img
-                src="images/Group 11 (3).png" alt="" width="50%">Top</div>
+    <!-- Scroll to Top (Cleaned up) -->
+    <div id="zxy__ScrollTopBtn" class="fixed bottom-8 right-8 cursor-pointer opacity-0 transition-opacity duration-300 z-50">
+        <div class="bg-neon-cyan/20 p-2 rounded-full border border-neon-cyan hover:bg-neon-cyan/40 transition-all">
+             <i class="fa-solid fa-arrow-up text-neon-cyan text-xl"></i>
+        </div>
     </div>
 </body>
-{{-- <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script> --}}
+<!-- Legacy Scripts (Keep if specific logic depends on them, otherwise refactor) -->
 <script src="{{ asset('assets/js/jQuery.js') }}"></script>
 <script src="{{ asset('assets/js/script.js') }}"></script>
 
