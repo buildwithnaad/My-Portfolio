@@ -20,7 +20,7 @@
             </p>
         </div>
 
-            <img src="{{ asset('assets/images/hero.png') }}" alt="Naad Ali" class="hero-image max-h-[80%] p-6">
+            <img src="{{ asset('assets/images/naadali.png') }}" alt="Naad Ali" class="hero-image max-h-[80%] p-6">
     
 
     </div>

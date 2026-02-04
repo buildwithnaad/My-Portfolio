@@ -88,8 +88,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-   mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+   mask-image: linear-gradient(to bottom, black 53%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to bottom, black 53%, transparent 94%)
 }
 
 .about-image {
